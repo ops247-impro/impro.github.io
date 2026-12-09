@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ImPro 艾普先進科技股份有限公司 — 企業資訊設備維護與網址導覽</title>
+    <title>艾普先進科技股份有限公司 — 伺服器、儲存設備、網路設備、電腦及相關資訊設備的專業維護</title>
     <meta
       name="description"
-      content="艾普先進科技股份有限公司（ImPro）：我們提供專業的伺服器、儲存設備、網路設備、電腦及相關資訊設備的維護。"
+      content="艾普先進科技股份有限公司（ImPro）：我們提供伺服器、儲存設備、網路設備、電腦及相關資訊設備的專業維護。"
     />
-    <meta property="og:title" content="ImPro 艾普先進科技股份有限公司" />
+    <meta property="og:title" content="艾普先進科技股份有限公司" />
     <meta
       property="og:description"
-      content="我們提供專業的伺服器、儲存設備、網路設備、電腦及相關資訊設備的維護。"
+      content="我們提供伺服器、儲存設備、網路設備、電腦及相關資訊設備的專業維護。"
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -927,6 +927,7 @@
 
     <script type="module">
       import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+      import { getAnalytics } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js';
       import {
         getAuth,
         GoogleAuthProvider,
@@ -951,15 +952,22 @@
       } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
 
       // =========================================================================
-      // 1. Company & Static Default Definitions (ImPro / 艾普先進科技股份有限公司)
+      // 1. Company & Firebase Configuration (ImPro / 艾普先進科技股份有限公司)
       // =========================================================================
       const COMPANY_FULL_NAME = '艾普先進科技股份有限公司';
-      const DEFAULT_SHORT_NAME = 'ImPro 艾普先進科技';
-      const DEFAULT_TAGLINE = '我們提供專業的伺服器、儲存設備、網路設備、電腦及相關資訊設備的維護。';
+      const DEFAULT_SHORT_NAME = '艾普先進科技';
+      const DEFAULT_TAGLINE = '我們提供伺服器、儲存設備、網路設備、電腦及相關資訊設備的專業維護。';
       const PRIMARY_ADMIN_EMAIL = 'ops247.impro@gmail.com';
 
-      // Optional manual config if hosting this single HTML file standalone without firebase-applet-config.json
-      const MANUAL_FIREBASE_CONFIG = null;
+      const firebaseConfig = {
+        apiKey: "AIzaSyBZKMiP4G4BFw_WtmLNbG6YLim064DZX-c",
+        authDomain: "impro-5e3d0.firebaseapp.com",
+        projectId: "impro-5e3d0",
+        storageBucket: "impro-5e3d0.firebasestorage.app",
+        messagingSenderId: "526110658884",
+        appId: "1:526110658884:web:de586b95b152c158970711",
+        measurementId: "G-LVW5319VG5"
+      };
 
       const DEFAULT_CATEGORIES = [
         {
@@ -1191,15 +1199,16 @@ service cloud.firestore {
 
       async function initFirebase() {
         try {
-          let cfg = MANUAL_FIREBASE_CONFIG;
-          if (!cfg) {
-            const resp = await fetch('/firebase-applet-config.json');
-            if (!resp.ok) throw new Error('找不到 firebase-applet-config.json');
-            cfg = await resp.json();
+          app = initializeApp(firebaseConfig);
+          try {
+            getAnalytics(app);
+          } catch {
+            // Ignore analytics errors (e.g. adblockers or unsupported context)
           }
-          app = initializeApp(cfg);
           auth = getAuth(app);
-          db = getFirestore(app, cfg.firestoreDatabaseId);
+          db = firebaseConfig.firestoreDatabaseId
+            ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+            : getFirestore(app);
           googleProvider = new GoogleAuthProvider();
           googleProvider.setCustomParameters({ prompt: 'select_account' });
           firebaseReady = true;
@@ -1934,7 +1943,7 @@ service cloud.firestore {
               <div>
                 <span style="font-weight:600;color:var(--text);">© ${new Date().getFullYear()} ${escapeHtml(COMPANY_FULL_NAME)}</span>
                 <span style="margin:0 8px;">·</span>
-                <span>ImPro 企業資訊設備維護導覽系統</span>
+                <span>總機: 02-2836-0363 業務代表: 0920-825-111</span>
               </div>
               <button type="button" class="admin-entry-btn" data-action="go-admin" title="管理後台 (/admin)">
                 <span>管理入口</span>
@@ -1971,9 +1980,9 @@ service cloud.firestore {
             ${topBar}
             <div class="container" style="padding:48px 16px;max-width:560px;">
               <div class="card">
-                <h1 style="font-size:20px;font-weight:700;">尚未偵測到 Firebase 設定檔</h1>
+                <h1 style="font-size:20px;font-weight:700;">Firebase 初始化失敗</h1>
                 <p style="font-size:14px;color:var(--text-secondary);">
-                  無法載入 <code class="font-mono">/firebase-applet-config.json</code>（${escapeHtml(firebaseInitError)}）。請確認設定檔存在，或於單頁 HTML 內的 <code class="font-mono">MANUAL_FIREBASE_CONFIG</code> 填入您的 Firebase 專案設定。
+                  初始化 Firebase 專案 <code class="font-mono">impro-5e3d0</code> 時發生錯誤（${escapeHtml(firebaseInitError)}）。請確認 <code class="font-mono">firebaseConfig</code> 設定與網路連線是否正常。
                 </p>
                 <button type="button" class="btn btn-primary" data-action="go-home">返回公開首頁</button>
               </div>
