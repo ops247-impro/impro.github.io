@@ -726,8 +726,8 @@ export async function seedDefaultPortalData(uid: string): Promise<void> {
   }
 
   batch.set(configRef, {
-    siteTitle: 'InfraNav',
-    siteSubtitle: '個人與企業基礎架構網址導覽門戶',
+    siteTitle: 'ImPro',
+    siteSubtitle: '艾普先進科技股份有限公司 — 伺服器、儲存設備、網路設備及資訊設備專業維護',
     logoUrl: '',
     googlePhotosAlbumUrl: '',
     seeded: true,

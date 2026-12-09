@@ -30,7 +30,7 @@ export default function App() {
   const [route, setRoute] = useState(getRouteFromLocation);
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
-      const saved = window.localStorage.getItem('infranav_theme');
+      const saved = window.localStorage.getItem('impro_theme');
       if (saved === 'dark') return true;
       if (saved === 'light') return false;
       return false;
@@ -42,7 +42,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
     try {
-      window.localStorage.setItem('infranav_theme', isDark ? 'dark' : 'light');
+      window.localStorage.setItem('impro_theme', isDark ? 'dark' : 'light');
     } catch {
       // Ignore storage errors
     }

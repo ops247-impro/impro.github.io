@@ -129,7 +129,7 @@ export function AdminConsole({
   const [batchExtracted, setBatchExtracted] = useState<
     Array<{ imageUrl: string; label: string; keyword: string }>
   >([]);
-  const [configTitle, setConfigTitle] = useState('InfraNav');
+  const [configTitle, setConfigTitle] = useState('ImPro');
   const [configSubtitle, setConfigSubtitle] = useState('個人與企業基礎架構網址導覽門戶');
   const [configLogoUrl, setConfigLogoUrl] = useState('');
   const [configAlbumUrl, setConfigAlbumUrl] = useState('');

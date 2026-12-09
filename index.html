@@ -3,10 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>InfraNav 個人網址導覽</title>
-    <meta name="description" content="響應式個人與企業基礎架構網址導覽網站，支援動態分類、Google 相冊圖示自動抓取與 Firebase 管理後台。" />
-    <meta property="og:title" content="InfraNav 個人網址導覽" />
-    <meta property="og:description" content="響應式個人與企業基礎架構網址導覽網站，支援動態分類、Google 相冊圖示自動抓取與 Firebase 管理後台。" />
+    <title>ImPro 艾普先進科技股份有限公司 — 企業資訊設備維護與網址導覽</title>
+    <meta
+      name="description"
+      content="艾普先進科技股份有限公司（ImPro）：我們提供專業的伺服器、儲存設備、網路設備、電腦及相關資訊設備的維護。"
+    />
+    <meta property="og:title" content="ImPro 艾普先進科技股份有限公司" />
+    <meta
+      property="og:description"
+      content="我們提供專業的伺服器、儲存設備、網路設備、電腦及相關資訊設備的維護。"
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,9 +21,2886 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --bg: #f1f5f9;
+        --surface: #ffffff;
+        --surface-muted: #f8fafc;
+        --border: #cbd5e1;
+        --border-subtle: #e2e8f0;
+        --text: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --header-bg: #0f172a;
+        --header-border: #1e293b;
+        --accent: #0284c7;
+        --accent-strong: #0369a1;
+        --accent-soft: #e0f2fe;
+        --active-bg: #0f172a;
+        --active-text: #ffffff;
+        --danger: #dc2626;
+        --danger-bg: #fef2f2;
+        --danger-border: #fecaca;
+        --success: #059669;
+        --success-bg: #ecfdf5;
+        --success-border: #a7f3d0;
+        --font-display: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
+        --font-sans: "DM Sans", "Noto Sans TC", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+
+      html.dark {
+        --bg: #070b12;
+        --surface: #0f172a;
+        --surface-muted: #0b1120;
+        --border: #1e293b;
+        --border-subtle: #1e293b;
+        --text: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --header-bg: #0b1120;
+        --header-border: #1e293b;
+        --accent: #38bdf8;
+        --accent-strong: #0284c7;
+        --accent-soft: #0c4a6e;
+        --active-bg: #0369a1;
+        --active-text: #ffffff;
+        --danger: #f87171;
+        --danger-bg: rgba(127, 29, 29, 0.35);
+        --danger-border: #7f1d1d;
+        --success: #34d399;
+        --success-bg: rgba(6, 78, 59, 0.35);
+        --success-border: #065f46;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-display {
+        font-family: var(--font-display);
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      code,
+      pre,
+      .font-mono {
+        font-family: var(--font-mono);
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .app-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding-left: 24px;
+          padding-right: 24px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          padding-left: 32px;
+          padding-right: 32px;
+        }
+      }
+
+      /* Top Bar Contract: 3 zones */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background-color: var(--header-bg);
+        color: #ffffff;
+        border-bottom: 1px solid var(--header-border);
+      }
+
+      .header-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: transparent;
+        border: 0;
+        padding: 4px 0;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        color: #ffffff;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        background: #1e293b;
+        border: 1px solid #334155;
+        color: #38bdf8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .top-nav {
+        display: none;
+        align-items: center;
+        gap: 24px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #cbd5e1;
+      }
+
+      @media (min-width: 768px) {
+        .top-nav {
+          display: flex;
+        }
+      }
+
+      .top-nav-link {
+        background: transparent;
+        border: 0;
+        padding: 4px 0;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        color: inherit;
+        transition: color 150ms ease;
+      }
+
+      .top-nav-link:hover {
+        color: #ffffff;
+      }
+
+      .top-nav-link.active {
+        color: #38bdf8;
+        text-decoration: underline;
+        text-underline-offset: 8px;
+        text-decoration-thickness: 2px;
+      }
+
+      .theme-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        min-height: 40px;
+        font-size: 12px;
+        font-weight: 500;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: #e2e8f0;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .theme-btn:hover {
+        background: #334155;
+        color: #ffffff;
+      }
+
+      /* Consistent Brand & Category Strip Band */
+      .portal-band {
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .portal-band-inner {
+        padding-top: 28px;
+        padding-bottom: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .hero-row {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-row {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .company-kicker {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        text-wrap: balance;
+      }
+
+      .hero-desc {
+        margin-top: 8px;
+        font-size: 15px;
+        color: var(--text-secondary);
+        max-width: 68ch;
+      }
+
+      .search-wrap {
+        position: relative;
+        width: 100%;
+        flex-shrink: 0;
+      }
+
+      @media (min-width: 1024px) {
+        .search-wrap {
+          width: 320px;
+        }
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        height: 44px;
+        padding: 0 36px 0 38px;
+        font-size: 14px;
+        border-radius: 6px;
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        color: var(--text);
+        outline: none;
+        transition: border-color 150ms ease;
+      }
+
+      .search-input:focus {
+        border-color: var(--accent);
+      }
+
+      .search-clear {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 0;
+        padding: 4px;
+        color: var(--text-muted);
+        cursor: pointer;
+      }
+
+      /* 8-Card Category Strip */
+      .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      @media (min-width: 640px) {
+        .cat-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .cat-grid {
+          grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
+      }
+
+      .cat-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        min-height: 64px;
+        border-radius: 6px;
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-muted);
+        color: var(--text);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .cat-card:hover {
+        border-color: var(--border);
+      }
+
+      .cat-card.active {
+        background: var(--active-bg);
+        border-color: var(--active-bg);
+        color: var(--active-text);
+      }
+
+      .cat-card-meta {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .cat-card-name {
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .cat-card-count {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .cat-card.active .cat-card-count {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      /* Icon Box */
+      .icon-box {
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+        color: var(--text-secondary);
+      }
+
+      .icon-box.lg {
+        width: 42px;
+        height: 42px;
+      }
+
+      .cat-card.active .icon-box {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+      }
+
+      .icon-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Main Content */
+      .main-content {
+        flex: 1;
+        padding-top: 32px;
+        padding-bottom: 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-subtle);
+        margin-bottom: 16px;
+      }
+
+      .section-title {
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .section-count {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .cards-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .cards-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        transition: border-color 150ms ease;
+      }
+
+      .card-clickable {
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .card-clickable:hover {
+        border-color: var(--accent);
+      }
+
+      .card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .card-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-desc {
+        font-size: 13px;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 42px;
+      }
+
+      .card-footer {
+        padding-top: 12px;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .card-footer .host {
+        font-family: var(--font-mono);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .empty-box {
+        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        padding: 56px 24px;
+        text-align: center;
+      }
+
+      .empty-icon {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 16px;
+        border-radius: 6px;
+        background: var(--surface-muted);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 16px;
+        min-height: 38px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+      }
+
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: var(--active-bg);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        opacity: 0.9;
+      }
+
+      .btn-accent {
+        background: var(--accent-strong);
+        color: #ffffff;
+      }
+
+      .btn-accent:hover:not(:disabled) {
+        background: var(--accent);
+      }
+
+      .btn-outline {
+        background: var(--surface);
+        border-color: var(--border);
+        color: var(--text);
+      }
+
+      .btn-outline:hover:not(:disabled) {
+        background: var(--surface-muted);
+      }
+
+      .btn-danger {
+        background: var(--danger);
+        color: #ffffff;
+      }
+
+      /* Footer */
+      .site-footer {
+        background: var(--surface);
+        border-top: 1px solid var(--border-subtle);
+        padding: 22px 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          flex-direction: row;
+        }
+      }
+
+      .admin-entry-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 0;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 12px;
+        padding: 4px 6px;
+      }
+
+      .admin-entry-btn:hover {
+        color: var(--text);
+      }
+
+      /* Admin Layout */
+      .admin-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding-top: 24px;
+        padding-bottom: 48px;
+      }
+
+      @media (min-width: 1024px) {
+        .admin-layout {
+          flex-direction: row;
+          align-items: flex-start;
+        }
+      }
+
+      .admin-sidebar {
+        width: 100%;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      @media (min-width: 1024px) {
+        .admin-sidebar {
+          width: 248px;
+        }
+      }
+
+      .admin-tabs {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      @media (min-width: 1024px) {
+        .admin-tabs {
+          flex-direction: column;
+          padding-bottom: 0;
+        }
+      }
+
+      .admin-tab-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .admin-tab-btn:hover {
+        background: var(--surface);
+      }
+
+      .admin-tab-btn.active {
+        background: var(--active-bg);
+        color: #ffffff;
+      }
+
+      .admin-panel {
+        flex: 1;
+        min-width: 0;
+        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .panel-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border-subtle);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .panel-body {
+        padding: 20px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: left;
+      }
+
+      th {
+        padding: 12px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        background: var(--surface-muted);
+        border-bottom: 1px solid var(--border-subtle);
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border-subtle);
+        vertical-align: middle;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .form-grid.cols-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .field-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+      }
+
+      .input,
+      .select,
+      .textarea {
+        width: 100%;
+        padding: 9px 12px;
+        font-size: 13px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--surface-muted);
+        color: var(--text);
+        outline: none;
+      }
+
+      .input:focus,
+      .select:focus,
+      .textarea:focus {
+        border-color: var(--accent);
+      }
+
+      .toast {
+        padding: 12px 16px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        border: 1px solid;
+        margin-top: 16px;
+      }
+
+      .toast.success {
+        background: var(--success-bg);
+        border-color: var(--success-border);
+        color: var(--success);
+      }
+
+      .toast.error {
+        background: var(--danger-bg);
+        border-color: var(--danger-border);
+        color: var(--danger);
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(2, 6, 23, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 560px;
+        max-height: 92vh;
+        overflow-y: auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 24px;
+      }
+
+      .code-pre {
+        margin: 0;
+        padding: 20px;
+        background: #020617;
+        color: #e2e8f0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.6;
+        overflow-x: auto;
+        max-height: 540px;
+      }
+    </style>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div id="app" class="app-shell"></div>
+
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        onAuthStateChanged,
+        signInWithPopup,
+        signOut,
+      } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+      import {
+        collection,
+        deleteDoc,
+        doc,
+        getDoc,
+        getDocFromServer,
+        limit,
+        onSnapshot,
+        query,
+        serverTimestamp,
+        setDoc,
+        updateDoc,
+        where,
+        writeBatch,
+      } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+      // =========================================================================
+      // 1. Company & Static Default Definitions (ImPro / 艾普先進科技股份有限公司)
+      // =========================================================================
+      const COMPANY_FULL_NAME = '艾普先進科技股份有限公司';
+      const DEFAULT_SHORT_NAME = 'ImPro 艾普先進科技';
+      const DEFAULT_TAGLINE = '我們提供專業的伺服器、儲存設備、網路設備、電腦及相關資訊設備的維護。';
+      const PRIMARY_ADMIN_EMAIL = 'ops247.impro@gmail.com';
+
+      // Optional manual config if hosting this single HTML file standalone without firebase-applet-config.json
+      const MANUAL_FIREBASE_CONFIG = null;
+
+      const DEFAULT_CATEGORIES = [
+        {
+          id: 'asus',
+          name: 'ASUS',
+          slug: 'asus',
+          description: '華碩伺服器主機、工作站硬體與韌體資源導覽頁面',
+          iconUrl: '',
+          sortOrder: 10,
+          isVisible: true,
+        },
+        {
+          id: 'dell',
+          name: 'DELL',
+          slug: 'dell',
+          description: 'Dell PowerEdge 伺服器、iDRAC 管理與企業維運導覽頁面',
+          iconUrl: '',
+          sortOrder: 20,
+          isVisible: true,
+        },
+        {
+          id: 'ibm',
+          name: 'IBM',
+          slug: 'ibm',
+          description: 'IBM 企業級伺服器系統與技術文件導覽頁面',
+          iconUrl: '',
+          sortOrder: 30,
+          isVisible: true,
+        },
+        {
+          id: 'network',
+          name: 'Network',
+          slug: 'network',
+          description: '企業網路交換器、防火牆與連線設備維護導覽頁面',
+          iconUrl: '',
+          sortOrder: 40,
+          isVisible: true,
+        },
+        {
+          id: 'storage',
+          name: 'Storage',
+          slug: 'storage',
+          description: 'SAN / NAS 儲存陣列與資料備援設備導覽頁面',
+          iconUrl: '',
+          sortOrder: 50,
+          isVisible: true,
+        },
+        {
+          id: 'support',
+          name: 'Support',
+          slug: 'support',
+          description: '技術支援手冊、硬體保固查詢與診斷工具頁面',
+          iconUrl: '',
+          sortOrder: 60,
+          isVisible: true,
+        },
+        {
+          id: 'contact',
+          name: 'Contact',
+          slug: 'contact',
+          description: '艾普先進科技報修聯繫窗口與服務資訊頁面',
+          iconUrl: '',
+          sortOrder: 70,
+          isVisible: true,
+        },
+      ];
+
+      const SERVICE_PILLARS = [
+        { index: '01.', title: '伺服器系統維護', detail: '企業級機架與直立式伺服器定期巡檢、硬體備品更換與韌體版本管理。' },
+        { index: '02.', title: '儲存設備維運', detail: 'SAN / NAS 儲存陣列規劃、磁碟健康監測與企業備援架構穩定維護。' },
+        { index: '03.', title: '網路設備管理', detail: '核心交換器、路由器、防火牆與企業骨幹網路架構檢測及故障排除。' },
+        { index: '04.', title: '電腦及資訊設備維護', detail: '商用工作站、桌上型電腦與週邊資訊設備整合支援，維持日常營運不中斷。' },
+      ];
+
+      const FIRESTORE_SECURITY_RULES = `rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id, maxLen) {
+      return id is string && id.size() >= 1 && id.size() <= maxLen && id.matches('^[a-zA-Z0-9_\\\\-]+$');
+    }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isVerifiedEmail() { return isSignedIn() && request.auth.token.email_verified == true; }
+    function isAdmin() {
+      return (isVerifiedEmail() && request.auth.token.email == 'ops247.impro@gmail.com') ||
+        (isVerifiedEmail() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidCategory(data) {
+      return data.keys().hasAll(['name','slug','description','iconUrl','sortOrder','isVisible','createdAt','updatedAt','updatedBy']) &&
+        data.keys().hasOnly(['name','slug','description','iconUrl','sortOrder','isVisible','createdAt','updatedAt','updatedBy']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 60 &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 60 && data.slug.matches('^[a-z0-9\\\\-]+$') &&
+        data.description is string && data.description.size() <= 200 &&
+        data.iconUrl is string && data.iconUrl.size() <= 1024 && data.iconUrl.matches('^(https://.*)?$') &&
+        data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 9999 &&
+        data.isVisible is bool &&
+        data.createdAt is timestamp && data.updatedAt is timestamp &&
+        data.updatedBy == request.auth.uid;
+    }
+
+    function isValidLinkItem(data) {
+      return data.keys().hasAll(['categoryId','title','url','description','iconUrl','photoKeyword','sortOrder','isFeatured','isActive','createdAt','updatedAt','updatedBy']) &&
+        data.keys().hasOnly(['categoryId','title','url','description','iconUrl','photoKeyword','sortOrder','isFeatured','isActive','createdAt','updatedAt','updatedBy']) &&
+        isValidId(data.categoryId, 64) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+        data.url is string && data.url.size() >= 8 && data.url.size() <= 1024 && data.url.matches('^https?://.+') &&
+        data.description is string && data.description.size() <= 240 &&
+        data.iconUrl is string && data.iconUrl.size() <= 1024 && data.iconUrl.matches('^(https://.*)?$') &&
+        data.photoKeyword is string && data.photoKeyword.size() <= 80 &&
+        data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 9999 &&
+        data.isFeatured is bool && data.isActive is bool &&
+        data.createdAt is timestamp && data.updatedAt is timestamp &&
+        data.updatedBy == request.auth.uid;
+    }
+
+    function isValidPhotoAsset(data) {
+      return data.keys().hasAll(['label','keyword','imageUrl','sourceAlbumUrl','sortOrder','isActive','createdAt','updatedAt','updatedBy']) &&
+        data.keys().hasOnly(['label','keyword','imageUrl','sourceAlbumUrl','sortOrder','isActive','createdAt','updatedAt','updatedBy']) &&
+        data.label is string && data.label.size() >= 1 && data.label.size() <= 80 &&
+        data.keyword is string && data.keyword.size() >= 1 && data.keyword.size() <= 60 && data.keyword.matches('^[a-z0-9_\\\\-]+$') &&
+        data.imageUrl is string && data.imageUrl.size() >= 10 && data.imageUrl.size() <= 1024 && data.imageUrl.matches('^https://.+') &&
+        data.sourceAlbumUrl is string && data.sourceAlbumUrl.size() <= 1024 && data.sourceAlbumUrl.matches('^(https://.*)?$') &&
+        data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 9999 &&
+        data.isActive is bool &&
+        data.createdAt is timestamp && data.updatedAt is timestamp &&
+        data.updatedBy == request.auth.uid;
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll(['siteTitle','siteSubtitle','logoUrl','googlePhotosAlbumUrl','seeded','updatedAt','updatedBy']) &&
+        data.keys().hasOnly(['siteTitle','siteSubtitle','logoUrl','googlePhotosAlbumUrl','seeded','updatedAt','updatedBy']) &&
+        data.siteTitle is string && data.siteTitle.size() >= 1 && data.siteTitle.size() <= 80 &&
+        data.siteSubtitle is string && data.siteSubtitle.size() <= 160 &&
+        data.logoUrl is string && data.logoUrl.size() <= 1024 && data.logoUrl.matches('^(https://.*)?$') &&
+        data.googlePhotosAlbumUrl is string && data.googlePhotosAlbumUrl.size() <= 1024 && data.googlePhotosAlbumUrl.matches('^(https://.*)?$') &&
+        data.seeded is bool &&
+        data.updatedAt is timestamp && data.updatedBy == request.auth.uid;
+    }
+
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId, 64) && (existing().isVisible == true || isAdmin());
+      allow list: if resource.data.isVisible == true || isAdmin();
+      allow create: if isSignedIn() && isValidId(categoryId, 64) && isValidCategory(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isSignedIn() && isValidId(categoryId, 64) && isValidCategory(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['name','slug','description','iconUrl','sortOrder','isVisible','updatedAt','updatedBy']) && isAdmin();
+      allow delete: if isSignedIn() && isValidId(categoryId, 64) && isAdmin();
+    }
+
+    match /links/{linkId} {
+      allow get: if isValidId(linkId, 128) && (existing().isActive == true || isAdmin());
+      allow list: if resource.data.isActive == true || isAdmin();
+      allow create: if isSignedIn() && isValidId(linkId, 128) && isValidLinkItem(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time && isAdmin() && existsAfter(/databases/$(database)/documents/categories/$(incoming().categoryId));
+      allow update: if isSignedIn() && isValidId(linkId, 128) && isValidLinkItem(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['categoryId','title','url','description','iconUrl','photoKeyword','sortOrder','isFeatured','isActive','updatedAt','updatedBy']) && isAdmin() && exists(/databases/$(database)/documents/categories/$(incoming().categoryId));
+      allow delete: if isSignedIn() && isValidId(linkId, 128) && isAdmin();
+    }
+
+    match /photoAssets/{assetId} {
+      allow get: if isValidId(assetId, 128) && (existing().isActive == true || isAdmin());
+      allow list: if resource.data.isActive == true || isAdmin();
+      allow create: if isSignedIn() && isValidId(assetId, 128) && isValidPhotoAsset(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isSignedIn() && isValidId(assetId, 128) && isValidPhotoAsset(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['label','keyword','imageUrl','sourceAlbumUrl','sortOrder','isActive','updatedAt','updatedBy']) && isAdmin();
+      allow delete: if isSignedIn() && isValidId(assetId, 128) && isAdmin();
+    }
+
+    match /siteConfig/{configId} {
+      allow get: if configId == 'main';
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && configId == 'main' && isValidSiteConfig(incoming()) && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isSignedIn() && configId == 'main' && isValidSiteConfig(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['siteTitle','siteSubtitle','logoUrl','googlePhotosAlbumUrl','seeded','updatedAt','updatedBy']) && isAdmin();
+      allow delete: if false;
+    }
+
+    match /admins/{adminUid} {
+      allow get, list: if isSignedIn() && isAdmin();
+      allow create: if isSignedIn() && isValidId(adminUid, 128) && isAdmin();
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(adminUid, 128) && isAdmin() && adminUid != request.auth.uid;
+    }
+  }
+}`;
+
+      // =========================================================================
+      // 2. Firebase Initialization & Structured Error Handler
+      // =========================================================================
+      let app = null;
+      let auth = null;
+      let db = null;
+      let googleProvider = null;
+      let firebaseReady = false;
+      let firebaseInitError = '';
+
+      const OperationType = {
+        CREATE: 'create',
+        UPDATE: 'update',
+        DELETE: 'delete',
+        LIST: 'list',
+        GET: 'get',
+        WRITE: 'write',
+      };
+
+      function handleFirestoreError(error, operationType, path) {
+        const currentUser = auth?.currentUser ?? null;
+        const errInfo = {
+          error: error instanceof Error ? error.message : String(error),
+          authInfo: {
+            userId: currentUser?.uid ?? null,
+            email: currentUser?.email ?? null,
+            emailVerified: currentUser?.emailVerified ?? null,
+            isAnonymous: currentUser?.isAnonymous ?? null,
+            tenantId: currentUser?.tenantId ?? null,
+            providerInfo:
+              currentUser?.providerData?.map((p) => ({
+                providerId: p.providerId,
+                email: p.email,
+              })) ?? [],
+          },
+          operationType,
+          path,
+        };
+        console.error('Firestore Error:', JSON.stringify(errInfo));
+        throw new Error(JSON.stringify(errInfo));
+      }
+
+      async function initFirebase() {
+        try {
+          let cfg = MANUAL_FIREBASE_CONFIG;
+          if (!cfg) {
+            const resp = await fetch('/firebase-applet-config.json');
+            if (!resp.ok) throw new Error('找不到 firebase-applet-config.json');
+            cfg = await resp.json();
+          }
+          app = initializeApp(cfg);
+          auth = getAuth(app);
+          db = getFirestore(app, cfg.firestoreDatabaseId);
+          googleProvider = new GoogleAuthProvider();
+          googleProvider.setCustomParameters({ prompt: 'select_account' });
+          firebaseReady = true;
+
+          // Connection test per SDK guidelines
+          try {
+            await getDocFromServer(doc(db, 'test', 'connection'));
+          } catch (err) {
+            if (err instanceof Error && err.message.includes('the client is offline')) {
+              console.error('Please check your Firebase configuration: client is offline.');
+            }
+          }
+        } catch (err) {
+          firebaseReady = false;
+          firebaseInitError = err instanceof Error ? err.message : String(err);
+        }
+      }
+
+      // =========================================================================
+      // 3. Utility Helpers (XSS Safe Escaping, Google Photos CDN, SVG Icons)
+      // =========================================================================
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeHttpUrl(raw) {
+        const trimmed = String(raw ?? '').trim();
+        if (/^https?:\/\/.+/i.test(trimmed)) return trimmed;
+        return '#';
+      }
+
+      function safeHttpsUrl(raw) {
+        const trimmed = String(raw ?? '').trim();
+        if (/^https:\/\/.+/i.test(trimmed)) return trimmed;
+        return '';
+      }
+
+      function normalizeGooglePhotosUrl(rawUrl, size = 256) {
+        const trimmed = String(rawUrl ?? '').trim();
+        if (!trimmed) return '';
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol !== 'https:') return '';
+          if (parsed.hostname.endsWith('googleusercontent.com')) {
+            const base = trimmed.replace(/=[a-zA-Z0-9_-]+$/, '');
+            return `${base}=w${size}-h${size}-no`;
+          }
+          return trimmed;
+        } catch {
+          return '';
+        }
+      }
+
+      function isGooglePhotosSharePageUrl(rawUrl) {
+        const lower = String(rawUrl ?? '').trim().toLowerCase();
+        return lower.startsWith('https://photos.app.goo.gl/') || lower.startsWith('https://photos.google.com/');
+      }
+
+      function extractGooglePhotosUrlsFromText(input) {
+        const matches = String(input ?? '').match(/https:\/\/lh3\.googleusercontent\.com\/[a-zA-Z0-9_\-/=%.~]+/g) ?? [];
+        const unique = new Map();
+        for (const raw of matches) {
+          if (/=(s|w)(16|24|32|36|40|48)\b/.test(raw)) continue;
+          const base = raw.replace(/=[a-zA-Z0-9_-]+$/, '');
+          if (base.length < 42) continue;
+          if (!unique.has(base)) {
+            unique.set(base, normalizeGooglePhotosUrl(base, 256));
+          }
+        }
+        return Array.from(unique.values());
+      }
+
+      function extractDomainHostname(url) {
+        try {
+          return new URL(url).hostname.replace(/^www\./, '');
+        } catch {
+          return '';
+        }
+      }
+
+      function resolveIconUrl(entity, photoAssets) {
+        const explicit = safeHttpsUrl(entity.iconUrl);
+        if (explicit && !isGooglePhotosSharePageUrl(explicit)) {
+          return { src: normalizeGooglePhotosUrl(explicit, 256), fallback: entity.url ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(extractDomainHostname(entity.url))}&sz=128` : '' };
+        }
+        const activeAssets = photoAssets.filter((a) => a.isActive);
+        const candidates = [entity.photoKeyword, entity.slug, entity.name, entity.title, entity.url ? extractDomainHostname(entity.url) : '']
+          .map((s) => String(s ?? '').trim().toLowerCase())
+          .filter(Boolean);
+        const match = activeAssets.find((asset) => {
+          const kw = asset.keyword.toLowerCase();
+          const lbl = asset.label.toLowerCase();
+          return candidates.some((c) => c === kw || c.includes(kw) || kw.includes(c) || c.includes(lbl));
+        });
+        if (match) {
+          return {
+            src: normalizeGooglePhotosUrl(match.imageUrl, 256),
+            fallback: entity.url ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(extractDomainHostname(entity.url))}&sz=128` : '',
+          };
+        }
+        if (entity.url) {
+          const host = extractDomainHostname(entity.url);
+          if (host) {
+            return { src: `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`, fallback: '' };
+          }
+        }
+        return { src: '', fallback: '' };
+      }
+
+      function iconSvgForKey(key) {
+        const k = String(key ?? '').toLowerCase();
+        if (k.includes('asus')) {
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>';
+        }
+        if (k.includes('dell')) {
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>';
+        }
+        if (k.includes('ibm')) {
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+        }
+        if (k.includes('network')) {
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M12 7v5"/></svg>';
+        }
+        if (k.includes('storage')) {
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>';
+        }
+        if (k.includes('support')) {
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>';
+        }
+        if (k.includes('contact')) {
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
+        }
+        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>';
+      }
+
+      function renderIconHtml(entity, photoAssets, large = false) {
+        const { src, fallback } = resolveIconUrl(entity, photoAssets);
+        const key = `${entity.slug ?? ''} ${entity.name ?? ''} ${entity.title ?? ''} ${entity.photoKeyword ?? ''}`;
+        const svg = iconSvgForKey(key);
+        const cls = large ? 'icon-box lg' : 'icon-box';
+        if (!src) {
+          return `<div class="${cls}" aria-hidden="true">${svg}</div>`;
+        }
+        const label = escapeHtml(entity.name || entity.title || entity.slug || 'Site');
+        return `
+          <div class="${cls}">
+            <img
+              src="${escapeHtml(src)}"
+              alt="${label}"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              data-fallback="${escapeHtml(fallback)}"
+              onerror="if(this.dataset.fallback && !this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.parentElement.innerHTML=this.dataset.svg;}"
+              data-svg="${escapeHtml(svg)}"
+            />
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // 4. Application State & Routing
+      // =========================================================================
+      const state = {
+        isDark: (() => {
+          try {
+            return window.localStorage.getItem('impro_theme') === 'dark';
+          } catch {
+            return false;
+          }
+        })(),
+        isAdminRoute: false,
+        categorySlug: null,
+        searchQuery: '',
+
+        // Public Firestore data (falls back to DEFAULT_CATEGORIES when DB is empty)
+        dbCategories: [],
+        dbLinks: [],
+        dbPhotoAssets: [],
+        siteConfig: null,
+        publicUnsubs: [],
+
+        // Admin state
+        authReady: false,
+        user: null,
+        isAdmin: false,
+        authChecking: false,
+        authError: '',
+        adminTab: 'categories',
+        adminCategories: [],
+        adminLinks: [],
+        adminPhotoAssets: [],
+        adminUnsubs: [],
+        linkFilterCatId: 'all',
+        busy: false,
+        toast: null,
+        batchExtracted: [],
+        rulesCopied: false,
+        confirmDeleteCatId: null,
+        confirmDeleteLinkId: null,
+        modal: null,
+      };
+
+      function syncTheme() {
+        document.documentElement.classList.toggle('dark', state.isDark);
+        try {
+          window.localStorage.setItem('impro_theme', state.isDark ? 'dark' : 'light');
+        } catch {
+          // ignore
+        }
+      }
+
+      function readRouteFromLocation() {
+        const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+        const hash = window.location.hash;
+        state.isAdminRoute = pathname === '/admin' || hash === '#/admin';
+        const params = new URLSearchParams(window.location.search);
+        const cat = params.get('cat');
+        state.categorySlug = !state.isAdminRoute && cat ? cat.trim().toLowerCase() : null;
+      }
+
+      function navigateToCategory(slug) {
+        const nextUrl = slug ? `/?cat=${encodeURIComponent(slug)}` : '/';
+        window.history.pushState({}, '', nextUrl);
+        state.isAdminRoute = false;
+        state.categorySlug = slug;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function navigateToAdmin() {
+        window.history.pushState({}, '', '/admin');
+        state.isAdminRoute = true;
+        state.categorySlug = null;
+        render();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function navigateToHome() {
+        window.history.pushState({}, '', '/');
+        state.isAdminRoute = false;
+        state.categorySlug = null;
+        render();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function setToast(type, text) {
+        state.toast = { type, text };
+        render();
+        window.setTimeout(() => {
+          if (state.toast && state.toast.text === text) {
+            state.toast = null;
+            render();
+          }
+        }, 4500);
+      }
+
+      // =========================================================================
+      // 5. Firestore Subscriptions & CRUD Actions
+      // =========================================================================
+      function startPublicSubscriptions() {
+        if (!firebaseReady || !db) return;
+        stopPublicSubscriptions();
+
+        state.publicUnsubs.push(
+          onSnapshot(
+            query(collection(db, 'categories'), where('isVisible', '==', true), limit(50)),
+            (snap) => {
+              state.dbCategories = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name));
+              if (!state.isAdminRoute) render();
+            },
+            (err) => handleFirestoreError(err, OperationType.LIST, 'categories')
+          )
+        );
+
+        state.publicUnsubs.push(
+          onSnapshot(
+            query(collection(db, 'links'), where('isActive', '==', true), limit(200)),
+            (snap) => {
+              state.dbLinks = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
+              if (!state.isAdminRoute) render();
+            },
+            (err) => handleFirestoreError(err, OperationType.LIST, 'links')
+          )
+        );
+
+        state.publicUnsubs.push(
+          onSnapshot(
+            query(collection(db, 'photoAssets'), where('isActive', '==', true), limit(200)),
+            (snap) => {
+              state.dbPhotoAssets = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => a.sortOrder - b.sortOrder || a.label.localeCompare(b.label));
+              if (!state.isAdminRoute) render();
+            },
+            (err) => handleFirestoreError(err, OperationType.LIST, 'photoAssets')
+          )
+        );
+
+        state.publicUnsubs.push(
+          onSnapshot(
+            doc(db, 'siteConfig', 'main'),
+            (snap) => {
+              state.siteConfig = snap.exists() ? snap.data() : null;
+              if (!state.isAdminRoute) render();
+            },
+            (err) => handleFirestoreError(err, OperationType.GET, 'siteConfig/main')
+          )
+        );
+      }
+
+      function stopPublicSubscriptions() {
+        state.publicUnsubs.forEach((u) => u());
+        state.publicUnsubs = [];
+      }
+
+      function startAdminSubscriptions() {
+        if (!firebaseReady || !db || !state.authReady || !state.isAdmin) return;
+        stopAdminSubscriptions();
+
+        state.adminUnsubs.push(
+          onSnapshot(
+            query(collection(db, 'categories'), limit(100)),
+            (snap) => {
+              state.adminCategories = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name));
+              if (state.isAdminRoute) render();
+            },
+            (err) => handleFirestoreError(err, OperationType.LIST, 'categories')
+          )
+        );
+
+        state.adminUnsubs.push(
+          onSnapshot(
+            query(collection(db, 'links'), limit(400)),
+            (snap) => {
+              state.adminLinks = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
+              if (state.isAdminRoute) render();
+            },
+            (err) => handleFirestoreError(err, OperationType.LIST, 'links')
+          )
+        );
+
+        state.adminUnsubs.push(
+          onSnapshot(
+            query(collection(db, 'photoAssets'), limit(400)),
+            (snap) => {
+              state.adminPhotoAssets = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => a.sortOrder - b.sortOrder || a.label.localeCompare(b.label));
+              if (state.isAdminRoute) render();
+            },
+            (err) => handleFirestoreError(err, OperationType.LIST, 'photoAssets')
+          )
+        );
+      }
+
+      function stopAdminSubscriptions() {
+        state.adminUnsubs.forEach((u) => u());
+        state.adminUnsubs = [];
+      }
+
+      async function verifyAdminAccess(user) {
+        if (!user || !user.emailVerified) return false;
+        if ((user.email || '').toLowerCase() === PRIMARY_ADMIN_EMAIL.toLowerCase()) return true;
+        try {
+          const snap = await getDoc(doc(db, 'admins', user.uid));
+          return snap.exists();
+        } catch (err) {
+          if (err instanceof Error && err.message.toLowerCase().includes('permission')) return false;
+          handleFirestoreError(err, OperationType.GET, `admins/${user.uid}`);
+        }
+      }
+
+      function sanitizeId(raw, prefix, maxLen) {
+        const cleaned = String(raw ?? '')
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9_-]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, maxLen);
+        return /^[a-zA-Z0-9_-]+$/.test(cleaned) ? cleaned : `${prefix}_${Date.now()}`.slice(0, maxLen);
+      }
+
+      function sanitizeSlug(raw, fallback) {
+        const cleaned = String(raw ?? '')
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 60);
+        return /^[a-z0-9-]+$/.test(cleaned) ? cleaned : fallback;
+      }
+
+      function clampSort(val) {
+        const n = Math.round(Number(val));
+        if (!Number.isFinite(n)) return 10;
+        return Math.max(0, Math.min(9999, n));
+      }
+
+      async function seedDefaultCategoriesToFirestore() {
+        if (!state.user || !db) return;
+        state.busy = true;
+        render();
+        try {
+          const batch = writeBatch(db);
+          for (const cat of DEFAULT_CATEGORIES) {
+            batch.set(doc(db, 'categories', cat.id), {
+              name: cat.name,
+              slug: cat.slug,
+              description: cat.description,
+              iconUrl: '',
+              sortOrder: cat.sortOrder,
+              isVisible: true,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+              updatedBy: state.user.uid,
+            });
+          }
+          batch.set(doc(db, 'siteConfig', 'main'), {
+            siteTitle: DEFAULT_SHORT_NAME,
+            siteSubtitle: DEFAULT_TAGLINE,
+            logoUrl: '',
+            googlePhotosAlbumUrl: '',
+            seeded: true,
+            updatedAt: serverTimestamp(),
+            updatedBy: state.user.uid,
+          });
+          await batch.commit();
+          setToast('success', '已初始化預設 7 大導覽分類（ASUS / DELL / IBM / Network / Storage / Support / Contact）至 Firestore');
+        } catch (err) {
+          handleFirestoreError(err, OperationType.WRITE, 'seedDefaultCategories');
+        } finally {
+          state.busy = false;
+          render();
+        }
+      }
+
+      // =========================================================================
+      // 6. Render Public Portal
+      // =========================================================================
+      function renderPublicPortal() {
+        const categories = state.dbCategories.length > 0 ? state.dbCategories : DEFAULT_CATEGORIES;
+        const links = state.dbLinks;
+        const photoAssets = state.dbPhotoAssets;
+        const shortName = state.siteConfig?.siteTitle || DEFAULT_SHORT_NAME;
+        const logoUrl = safeHttpsUrl(state.siteConfig?.logoUrl);
+        const tagline = state.siteConfig?.siteSubtitle || DEFAULT_TAGLINE;
+
+        const activeCategory = state.categorySlug
+          ? categories.find((c) => c.slug.toLowerCase() === state.categorySlug.toLowerCase()) ?? null
+          : null;
+
+        const countByCat = new Map();
+        for (const l of links) {
+          countByCat.set(l.categoryId, (countByCat.get(l.categoryId) ?? 0) + 1);
+        }
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const filteredLinks = links.filter((link) => {
+          if (activeCategory && link.categoryId !== activeCategory.id) return false;
+          if (!q) return true;
+          return (
+            link.title.toLowerCase().includes(q) ||
+            link.url.toLowerCase().includes(q) ||
+            link.description.toLowerCase().includes(q) ||
+            (link.photoKeyword || '').toLowerCase().includes(q)
+          );
+        });
+
+        const quickNav = categories.slice(0, 4);
+
+        const headerHtml = `
+          <header class="site-header">
+            <div class="container header-inner">
+              <button type="button" class="brand-btn" data-action="select-cat" data-slug="">
+                <div class="brand-mark">
+                  ${
+                    logoUrl
+                      ? `<img src="${escapeHtml(normalizeGooglePhotosUrl(logoUrl, 128))}" alt="${escapeHtml(shortName)}" referrerpolicy="no-referrer" />`
+                      : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><rect x="16" y="15" width="4" height="4"/></svg>`
+                  }
+                </div>
+                <span class="brand-wordmark">${escapeHtml(shortName)}</span>
+              </button>
+
+              <nav class="top-nav" aria-label="快速分類導覽">
+                <button type="button" class="top-nav-link ${activeCategory === null ? 'active' : ''}" data-action="select-cat" data-slug="">首頁總覽</button>
+                ${quickNav
+                  .map(
+                    (cat) => `
+                    <button type="button" class="top-nav-link ${activeCategory?.id === cat.id ? 'active' : ''}" data-action="select-cat" data-slug="${escapeHtml(cat.slug)}">
+                      ${escapeHtml(cat.name)}
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </nav>
+
+              <button type="button" class="theme-btn" data-action="toggle-theme">
+                <span>${state.isDark ? '淺色介面' : '深色介面'}</span>
+              </button>
+            </div>
+          </header>
+        `;
+
+        const catStripHtml = `
+          <section class="portal-band">
+            <div class="container portal-band-inner">
+              <div class="hero-row">
+                <div>
+                  <div class="company-kicker">${escapeHtml(COMPANY_FULL_NAME)}</div>
+                  <h1 class="hero-title">${escapeHtml(activeCategory ? `${activeCategory.name} 導覽分類` : COMPANY_FULL_NAME)}</h1>
+                  <p class="hero-desc">${escapeHtml(activeCategory ? activeCategory.description : tagline)}</p>
+                </div>
+
+                <div class="search-wrap">
+                  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input
+                    id="public-search"
+                    type="search"
+                    class="search-input"
+                    value="${escapeHtml(state.searchQuery)}"
+                    placeholder="搜尋導覽分類或站點..."
+                    aria-label="搜尋導覽項目"
+                  />
+                  ${
+                    state.searchQuery
+                      ? `<button type="button" class="search-clear" data-action="clear-search" aria-label="清除搜尋">✕</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+
+              <div class="cat-grid" role="navigation" aria-label="頂部預設導覽卡片列">
+                <button type="button" class="cat-card ${activeCategory === null ? 'active' : ''}" data-action="select-cat" data-slug="">
+                  <div class="icon-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  </div>
+                  <div class="cat-card-meta">
+                    <div class="cat-card-name">全部</div>
+                    <div class="cat-card-count tabular-nums">${categories.length} 分類</div>
+                  </div>
+                </button>
+                ${categories
+                  .map((cat) => {
+                    const isSel = activeCategory?.id === cat.id;
+                    const cnt = countByCat.get(cat.id) ?? 0;
+                    return `
+                      <button type="button" class="cat-card ${isSel ? 'active' : ''}" data-action="select-cat" data-slug="${escapeHtml(cat.slug)}">
+                        ${renderIconHtml(cat, photoAssets, false)}
+                        <div class="cat-card-meta">
+                          <div class="cat-card-name">${escapeHtml(cat.name)}</div>
+                          <div class="cat-card-count tabular-nums">${cnt} 項目</div>
+                        </div>
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          </section>
+        `;
+
+        let mainHtml = '';
+        if (activeCategory) {
+          mainHtml = `
+            <main class="container main-content">
+              <section>
+                <div class="section-head">
+                  <div style="display:flex;align-items:baseline;gap:12px;">
+                    <h2 class="section-title">${escapeHtml(activeCategory.name)} 頁面資源</h2>
+                    <span class="section-count tabular-nums">${filteredLinks.length} 個連結</span>
+                  </div>
+                  <button type="button" class="btn btn-outline" data-action="select-cat" data-slug="">返回首頁總覽</button>
+                </div>
+                ${
+                  filteredLinks.length === 0
+                    ? `
+                    <div class="empty-box">
+                      <div class="empty-icon" aria-hidden="true">${iconSvgForKey(activeCategory.slug)}</div>
+                      <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">${escapeHtml(activeCategory.name)} 空白導覽頁面</h3>
+                      <p style="font-size:14px;color:var(--text-secondary);max-width:460px;margin:0 auto 24px;">
+                        此導覽分類頁面已完成版面初始化，目前尚未新增網站卡片。管理員可於後台（/admin）隨時新增網站連結並即時寫入 Firestore。
+                      </p>
+                      <button type="button" class="btn btn-primary" data-action="select-cat" data-slug="">瀏覽其他分類</button>
+                    </div>
+                  `
+                    : `
+                    <div class="cards-grid">
+                      ${filteredLinks
+                        .map((link) => {
+                          const safeUrl = safeHttpUrl(link.url);
+                          const host = extractDomainHostname(safeUrl) || safeUrl;
+                          return `
+                            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="card card-clickable">
+                              <div>
+                                <div class="card-top">
+                                  ${renderIconHtml(link, photoAssets, true)}
+                                  <span style="color:var(--text-muted);font-size:14px;">↗</span>
+                                </div>
+                                <h3 class="card-title">${escapeHtml(link.title)}</h3>
+                                <p class="card-desc">${escapeHtml(link.description || '點擊開啟外部資源頁面')}</p>
+                              </div>
+                              <div class="card-footer">
+                                <span>${escapeHtml(activeCategory.name)}</span>
+                                <span aria-hidden="true">·</span>
+                                <span class="host">${escapeHtml(host)}</span>
+                              </div>
+                            </a>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  `
+                }
+              </section>
+            </main>
+          `;
+        } else {
+          const filteredCats = categories.filter((c) => {
+            if (!q) return true;
+            return c.name.toLowerCase().includes(q) || c.slug.toLowerCase().includes(q) || c.description.toLowerCase().includes(q);
+          });
+
+          mainHtml = `
+            <main class="container main-content">
+              <section>
+                <div class="section-head">
+                  <h2 class="section-title">核心維護服務範疇</h2>
+                  <span class="section-count tabular-nums">04 項專業維運領域</span>
+                </div>
+                <div class="cards-grid">
+                  ${SERVICE_PILLARS.map(
+                    (p) => `
+                    <div class="card">
+                      <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                          <span class="font-mono tabular-nums" style="font-size:12px;font-weight:600;color:var(--accent);">${p.index}</span>
+                        </div>
+                        <h3 class="card-title" style="white-space:normal;">${p.title}</h3>
+                        <p class="card-desc" style="-webkit-line-clamp:3;min-height:auto;">${p.detail}</p>
+                      </div>
+                    </div>
+                  `
+                  ).join('')}
+                </div>
+              </section>
+
+              <section>
+                <div class="section-head">
+                  <h2 class="section-title">${links.length > 0 ? '全部導覽網站資源' : '品牌與資源導覽頁面'}</h2>
+                  <span class="section-count tabular-nums">${links.length > 0 ? `${filteredLinks.length} 個站點` : `${filteredCats.length} 個導覽分類`}</span>
+                </div>
+
+                ${
+                  links.length > 0
+                    ? `
+                    <div class="cards-grid">
+                      ${filteredLinks
+                        .map((link) => {
+                          const safeUrl = safeHttpUrl(link.url);
+                          const host = extractDomainHostname(safeUrl) || safeUrl;
+                          const catObj = categories.find((c) => c.id === link.categoryId);
+                          return `
+                            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="card card-clickable">
+                              <div>
+                                <div class="card-top">
+                                  ${renderIconHtml(link, photoAssets, true)}
+                                  <span style="color:var(--text-muted);font-size:14px;">↗</span>
+                                </div>
+                                <h3 class="card-title">${escapeHtml(link.title)}</h3>
+                                <p class="card-desc">${escapeHtml(link.description || '點擊開啟外部資源頁面')}</p>
+                              </div>
+                              <div class="card-footer">
+                                <span>${escapeHtml(catObj?.name ?? link.categoryId)}</span>
+                                <span aria-hidden="true">·</span>
+                                <span class="host">${escapeHtml(host)}</span>
+                              </div>
+                            </a>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  `
+                    : `
+                    <div class="cards-grid">
+                      ${filteredCats
+                        .map((cat) => {
+                          const cnt = countByCat.get(cat.id) ?? 0;
+                          return `
+                            <button type="button" class="card card-clickable" data-action="select-cat" data-slug="${escapeHtml(cat.slug)}">
+                              <div>
+                                <div class="card-top">
+                                  ${renderIconHtml(cat, photoAssets, true)}
+                                  <span style="color:var(--text-muted);font-size:14px;">↗</span>
+                                </div>
+                                <h3 class="card-title">${escapeHtml(cat.name)}</h3>
+                                <p class="card-desc">${escapeHtml(cat.description)}</p>
+                              </div>
+                              <div class="card-footer">
+                                <span class="font-mono">/?cat=${escapeHtml(cat.slug)}</span>
+                                <span aria-hidden="true">·</span>
+                                <span class="font-mono tabular-nums">${cnt} 個站點</span>
+                              </div>
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  `
+                }
+              </section>
+            </main>
+          `;
+        }
+
+        const footerHtml = `
+          <footer class="site-footer">
+            <div class="container footer-inner">
+              <div>
+                <span style="font-weight:600;color:var(--text);">© ${new Date().getFullYear()} ${escapeHtml(COMPANY_FULL_NAME)}</span>
+                <span style="margin:0 8px;">·</span>
+                <span>ImPro 企業資訊設備維護導覽系統</span>
+              </div>
+              <button type="button" class="admin-entry-btn" data-action="go-admin" title="管理後台 (/admin)">
+                <span>管理入口</span>
+              </button>
+            </div>
+          </footer>
+        `;
+
+        return headerHtml + catStripHtml + mainHtml + footerHtml;
+      }
+
+      // =========================================================================
+      // 7. Render Hidden Admin Console (/admin)
+      // =========================================================================
+      function renderAdminConsole() {
+        const topBar = `
+          <header class="site-header">
+            <div class="container header-inner">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <button type="button" class="btn btn-outline" style="min-height:34px;padding:6px 12px;font-size:12px;" data-action="go-home">返回首頁</button>
+                <span class="brand-wordmark">ImPro 管理員後台</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                ${state.user ? `<span class="font-mono" style="font-size:12px;color:#94a3b8;">${escapeHtml(state.user.email || '')}</span>` : ''}
+                <button type="button" class="theme-btn" data-action="toggle-theme">${state.isDark ? '淺色介面' : '深色介面'}</button>
+                ${state.user ? `<button type="button" class="btn btn-outline" style="min-height:38px;" data-action="sign-out">登出</button>` : ''}
+              </div>
+            </div>
+          </header>
+        `;
+
+        if (!firebaseReady) {
+          return `
+            ${topBar}
+            <div class="container" style="padding:48px 16px;max-width:560px;">
+              <div class="card">
+                <h1 style="font-size:20px;font-weight:700;">尚未偵測到 Firebase 設定檔</h1>
+                <p style="font-size:14px;color:var(--text-secondary);">
+                  無法載入 <code class="font-mono">/firebase-applet-config.json</code>（${escapeHtml(firebaseInitError)}）。請確認設定檔存在，或於單頁 HTML 內的 <code class="font-mono">MANUAL_FIREBASE_CONFIG</code> 填入您的 Firebase 專案設定。
+                </p>
+                <button type="button" class="btn btn-primary" data-action="go-home">返回公開首頁</button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (!state.authReady || state.authChecking) {
+          return `
+            ${topBar}
+            <div class="container" style="padding:64px 16px;text-align:center;color:var(--text-muted);font-size:14px;">
+              正在驗證管理員身份...
+            </div>
+          `;
+        }
+
+        if (!state.user) {
+          return `
+            ${topBar}
+            <div class="container" style="padding:64px 16px;max-width:460px;">
+              <div class="card" style="padding:32px;">
+                <h1 style="font-size:20px;font-weight:700;">ImPro 管理員登入</h1>
+                <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;">
+                  請使用已授權的管理員 Google 帳號登入。前端透過 Firebase CDN 直接連線 Firestore 與 Authentication，相容免費 Spark 方案。
+                </p>
+                ${state.authError ? `<div class="toast error">${escapeHtml(state.authError)}</div>` : ''}
+                <button type="button" class="btn btn-primary" style="width:100%;min-height:44px;" data-action="sign-in">使用 Google 帳號登入</button>
+                <p style="font-size:12px;color:var(--text-muted);text-align:center;">
+                  預設管理員信箱：<span class="font-mono">${escapeHtml(PRIMARY_ADMIN_EMAIL)}</span>
+                </p>
+              </div>
+            </div>
+          `;
+        }
+
+        if (!state.isAdmin) {
+          return `
+            ${topBar}
+            <div class="container" style="padding:64px 16px;max-width:480px;">
+              <div class="card" style="padding:32px;">
+                <h1 style="font-size:20px;font-weight:700;color:var(--danger);">無管理員存取權限</h1>
+                <p style="font-size:14px;color:var(--text-secondary);">
+                  目前登入帳號（<span class="font-mono">${escapeHtml(state.user.email)}</span>）不在授權管理員名單內。
+                </p>
+                <div class="font-mono" style="font-size:12px;padding:12px;border-radius:6px;background:var(--surface-muted);border:1px solid var(--border-subtle);word-break:break-all;">
+                  UID: ${escapeHtml(state.user.uid)}
+                </div>
+                <div style="display:flex;gap:12px;">
+                  <button type="button" class="btn btn-outline" style="flex:1;" data-action="sign-out">切換帳號</button>
+                  <button type="button" class="btn btn-primary" style="flex:1;" data-action="go-home">返回首頁</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const toastHtml = state.toast
+          ? `<div class="container"><div class="toast ${state.toast.type}" role="status">${escapeHtml(state.toast.text)}</div></div>`
+          : '';
+
+        let panelHtml = '';
+        if (state.adminTab === 'categories') {
+          panelHtml = `
+            <div class="panel-header">
+              <div>
+                <h2 style="font-size:18px;font-weight:700;">導覽分類管理（ASUS / DELL / IBM ...）</h2>
+                <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">排序權重數字越小越靠前顯示，所有變更即時寫入 Firestore。</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${
+                  state.adminCategories.length === 0
+                    ? `<button type="button" class="btn btn-accent" data-action="seed-defaults" ${state.busy ? 'disabled' : ''}>一鍵初始化預設 7 大分類</button>`
+                    : ''
+                }
+                <button type="button" class="btn btn-primary" data-action="open-cat-modal">新增分類</button>
+              </div>
+            </div>
+            ${
+              state.adminCategories.length === 0
+                ? `<div class="panel-body" style="text-align:center;padding:48px 20px;color:var(--text-muted);">Firestore 目前尚無分類，請點擊上方「一鍵初始化預設 7 大分類」或手動新增。</div>`
+                : `
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>分類圖示與名稱</th>
+                        <th>Slug</th>
+                        <th style="text-align:right;">排序權重</th>
+                        <th>狀態</th>
+                        <th style="text-align:right;">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${state.adminCategories
+                        .map(
+                          (cat) => `
+                        <tr>
+                          <td>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                              ${renderIconHtml(cat, state.adminPhotoAssets, false)}
+                              <div>
+                                <div style="font-weight:600;">${escapeHtml(cat.name)}</div>
+                                <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(cat.description || '—')}</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td class="font-mono">${escapeHtml(cat.slug)}</td>
+                          <td class="font-mono tabular-nums" style="text-align:right;">${cat.sortOrder}</td>
+                          <td>${cat.isVisible ? '<span style="color:var(--success);font-weight:600;">公開顯示</span>' : '已隱藏'}</td>
+                          <td style="text-align:right;">
+                            <div style="display:inline-flex;gap:8px;">
+                              <button type="button" class="btn btn-outline" style="min-height:32px;padding:4px 10px;font-size:12px;" data-action="edit-cat" data-id="${escapeHtml(cat.id)}">編輯</button>
+                              ${
+                                state.confirmDeleteCatId === cat.id
+                                  ? `<button type="button" class="btn btn-danger" style="min-height:32px;padding:4px 10px;font-size:12px;" data-action="confirm-del-cat" data-id="${escapeHtml(cat.id)}">確認刪除</button>`
+                                  : `<button type="button" class="btn btn-outline" style="min-height:32px;padding:4px 10px;font-size:12px;" data-action="ask-del-cat" data-id="${escapeHtml(cat.id)}">刪除</button>`
+                              }
+                            </div>
+                          </td>
+                        </tr>
+                      `
+                        )
+                        .join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `
+            }
+          `;
+        } else if (state.adminTab === 'links') {
+          const shownLinks =
+            state.linkFilterCatId === 'all'
+              ? state.adminLinks
+              : state.adminLinks.filter((l) => l.categoryId === state.linkFilterCatId);
+
+          panelHtml = `
+            <div class="panel-header">
+              <div>
+                <h2 style="font-size:18px;font-weight:700;">網站卡片管理</h2>
+                <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">新增、編輯、刪除各分類下的網址卡片與排序權重。</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="admin-link-filter" class="select" style="width:auto;min-width:160px;">
+                  <option value="all" ${state.linkFilterCatId === 'all' ? 'selected' : ''}>全部分類 (${state.adminLinks.length})</option>
+                  ${state.adminCategories
+                    .map(
+                      (c) => `<option value="${escapeHtml(c.id)}" ${state.linkFilterCatId === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`
+                    )
+                    .join('')}
+                </select>
+                <button type="button" class="btn btn-primary" data-action="open-link-modal">新增網站卡片</button>
+              </div>
+            </div>
+            ${
+              shownLinks.length === 0
+                ? `<div class="panel-body" style="text-align:center;padding:48px 20px;color:var(--text-muted);">目前尚未建立網站卡片，可點擊上方「新增網站卡片」。</div>`
+                : `
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>站點與網址</th>
+                        <th>所屬分類</th>
+                        <th>配對關鍵字</th>
+                        <th style="text-align:right;">權重</th>
+                        <th style="text-align:right;">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${shownLinks
+                        .map((link) => {
+                          const catName = state.adminCategories.find((c) => c.id === link.categoryId)?.name ?? link.categoryId;
+                          return `
+                            <tr>
+                              <td>
+                                <div style="display:flex;align-items:center;gap:12px;">
+                                  ${renderIconHtml(link, state.adminPhotoAssets, false)}
+                                  <div>
+                                    <div style="font-weight:600;">${escapeHtml(link.title)}</div>
+                                    <div class="font-mono" style="font-size:11px;color:var(--accent);">${escapeHtml(link.url)}</div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>${escapeHtml(catName)}</td>
+                              <td class="font-mono">${escapeHtml(link.photoKeyword || '—')}</td>
+                              <td class="font-mono tabular-nums" style="text-align:right;">${link.sortOrder}</td>
+                              <td style="text-align:right;">
+                                <div style="display:inline-flex;gap:8px;">
+                                  <button type="button" class="btn btn-outline" style="min-height:32px;padding:4px 10px;font-size:12px;" data-action="edit-link" data-id="${escapeHtml(link.id)}">編輯</button>
+                                  ${
+                                    state.confirmDeleteLinkId === link.id
+                                      ? `<button type="button" class="btn btn-danger" style="min-height:32px;padding:4px 10px;font-size:12px;" data-action="confirm-del-link" data-id="${escapeHtml(link.id)}">確認刪除</button>`
+                                      : `<button type="button" class="btn btn-outline" style="min-height:32px;padding:4px 10px;font-size:12px;" data-action="ask-del-link" data-id="${escapeHtml(link.id)}">刪除</button>`
+                                  }
+                                </div>
+                              </td>
+                            </tr>
+                          `;
+                        })
+                        .join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `
+            }
+          `;
+        } else if (state.adminTab === 'photos') {
+          const cfgTitle = state.siteConfig?.siteTitle ?? DEFAULT_SHORT_NAME;
+          const cfgSub = state.siteConfig?.siteSubtitle ?? DEFAULT_TAGLINE;
+          const cfgLogo = state.siteConfig?.logoUrl ?? '';
+          const cfgAlbum = state.siteConfig?.googlePhotosAlbumUrl ?? '';
+
+          panelHtml = `
+            <div class="panel-header">
+              <div>
+                <h2 style="font-size:18px;font-weight:700;">網站 Logo 與 Google 相冊圖示自動抓取</h2>
+                <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">解析 Google 相冊圖片直連網址（lh3.googleusercontent.com），依關鍵字自動套用至分類與卡片。</p>
+              </div>
+              <button type="button" class="btn btn-accent" data-action="auto-match-icons" ${state.busy || state.adminPhotoAssets.length === 0 ? 'disabled' : ''}>一鍵自動配對套用</button>
+            </div>
+            <div class="panel-body" style="display:flex;flex-direction:column;gap:28px;">
+              <form id="site-config-form" style="display:flex;flex-direction:column;gap:16px;padding-bottom:24px;border-bottom:1px solid var(--border-subtle);">
+                <div class="form-grid cols-2">
+                  <div>
+                    <label class="field-label">Logo 顯示簡稱</label>
+                    <input name="siteTitle" class="input" required maxlength="80" value="${escapeHtml(cfgTitle)}" />
+                  </div>
+                  <div>
+                    <label class="field-label">首頁公司簡介</label>
+                    <input name="siteSubtitle" class="input" maxlength="160" value="${escapeHtml(cfgSub)}" />
+                  </div>
+                  <div>
+                    <label class="field-label">頂部 Logo 圖片網址（Google 相冊 lh3.googleusercontent.com）</label>
+                    <input name="logoUrl" type="url" class="input font-mono" placeholder="https://lh3.googleusercontent.com/..." value="${escapeHtml(cfgLogo)}" />
+                  </div>
+                  <div>
+                    <label class="field-label">我的 Google 相冊共享連結</label>
+                    <input name="googlePhotosAlbumUrl" type="url" class="input font-mono" placeholder="https://photos.app.goo.gl/..." value="${escapeHtml(cfgAlbum)}" />
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary" ${state.busy ? 'disabled' : ''}>儲存全站設定</button>
+                </div>
+              </form>
+
+              <div style="display:flex;flex-direction:column;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--border-subtle);">
+                <h3 style="font-size:15px;font-weight:700;">Google 相冊圖片批次抓取解析器</h3>
+                <p style="font-size:12px;color:var(--text-muted);">貼上 Google 相冊圖片網址列表或相簿原始碼，系統將自動擷取 lh3.googleusercontent.com 網址。</p>
+                <textarea id="batch-photo-text" class="textarea font-mono" rows="3" placeholder="貼上多筆 Google 相冊圖片網址或相簿網頁原始碼..."></textarea>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline" data-action="parse-batch-photos">解析相冊圖片</button>
+                  ${
+                    state.batchExtracted.length > 0
+                      ? `<button type="button" class="btn btn-accent" data-action="commit-batch-photos" ${state.busy ? 'disabled' : ''}>匯入 ${state.batchExtracted.length} 張圖示</button>`
+                      : ''
+                  }
+                </div>
+                ${
+                  state.batchExtracted.length > 0
+                    ? `
+                    <div class="cards-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+                      ${state.batchExtracted
+                        .map(
+                          (item, idx) => `
+                        <div class="card" style="padding:12px;flex-direction:row;align-items:center;">
+                          <div class="icon-box lg"><img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.label)}" referrerpolicy="no-referrer" /></div>
+                          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;">
+                            <input class="input" style="padding:4px 8px;font-size:12px;" data-batch-idx="${idx}" data-batch-field="label" value="${escapeHtml(item.label)}" placeholder="圖示名稱" />
+                            <input class="input font-mono" style="padding:4px 8px;font-size:12px;" data-batch-idx="${idx}" data-batch-field="keyword" value="${escapeHtml(item.keyword)}" placeholder="關鍵字 (asus, dell...)" />
+                          </div>
+                        </div>
+                      `
+                        )
+                        .join('')}
+                    </div>
+                  `
+                    : ''
+                }
+              </div>
+
+              <form id="single-asset-form" style="display:flex;flex-direction:column;gap:12px;">
+                <h3 style="font-size:15px;font-weight:700;">單筆新增 / 圖示庫列表（${state.adminPhotoAssets.length}）</h3>
+                <div class="form-grid cols-2">
+                  <div>
+                    <label class="field-label">圖示名稱</label>
+                    <input name="label" class="input" required placeholder="例如：ASUS 官方標誌" />
+                  </div>
+                  <div>
+                    <label class="field-label">自動配對關鍵字（限英數底線減號）</label>
+                    <input name="keyword" class="input font-mono" required placeholder="asus" />
+                  </div>
+                  <div style="grid-column:1 / -1;">
+                    <label class="field-label">Google 相冊圖片直連網址</label>
+                    <input name="imageUrl" type="url" class="input font-mono" required placeholder="https://lh3.googleusercontent.com/..." />
+                  </div>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary" ${state.busy ? 'disabled' : ''}>加入圖示庫</button>
+                </div>
+              </form>
+
+              ${
+                state.adminPhotoAssets.length > 0
+                  ? `
+                  <div class="cards-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+                    ${state.adminPhotoAssets
+                      .map(
+                        (a) => `
+                      <div class="card" style="padding:12px;flex-direction:row;align-items:center;justify-content:space-between;">
+                        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                          <div class="icon-box"><img src="${escapeHtml(a.imageUrl)}" alt="${escapeHtml(a.label)}" referrerpolicy="no-referrer" /></div>
+                          <div style="min-width:0;">
+                            <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(a.label)}</div>
+                            <div class="font-mono" style="font-size:11px;color:var(--text-muted);">${escapeHtml(a.keyword)}</div>
+                          </div>
+                        </div>
+                        <button type="button" class="btn btn-outline" style="min-height:28px;padding:4px 8px;font-size:11px;" data-action="del-asset" data-id="${escapeHtml(a.id)}">移除</button>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                `
+                  : ''
+              }
+            </div>
+          `;
+        } else if (state.adminTab === 'rules') {
+          panelHtml = `
+            <div class="panel-header">
+              <div>
+                <h2 style="font-size:18px;font-weight:700;">Firestore Security Rules</h2>
+                <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">所有人可公開讀取導覽資料，僅授權管理員帳號可寫入資料（相容 Spark 免費方案）。</p>
+              </div>
+              <button type="button" class="btn btn-primary" data-action="copy-rules">${state.rulesCopied ? '已複製規則' : '複製 Security Rules'}</button>
+            </div>
+            <pre class="code-pre">${escapeHtml(FIRESTORE_SECURITY_RULES)}</pre>
+          `;
+        }
+
+        const modalHtml = renderModalHtml();
+
+        return `
+          ${topBar}
+          ${toastHtml}
+          <div class="container admin-layout">
+            <aside class="admin-sidebar">
+              <div class="admin-tabs">
+                <button type="button" class="admin-tab-btn ${state.adminTab === 'categories' ? 'active' : ''}" data-action="admin-tab" data-tab="categories">
+                  <span>導覽分類管理</span><span class="font-mono tabular-nums">${state.adminCategories.length}</span>
+                </button>
+                <button type="button" class="admin-tab-btn ${state.adminTab === 'links' ? 'active' : ''}" data-action="admin-tab" data-tab="links">
+                  <span>網站卡片管理</span><span class="font-mono tabular-nums">${state.adminLinks.length}</span>
+                </button>
+                <button type="button" class="admin-tab-btn ${state.adminTab === 'photos' ? 'active' : ''}" data-action="admin-tab" data-tab="photos">
+                  <span>Google 相冊圖示</span><span class="font-mono tabular-nums">${state.adminPhotoAssets.length}</span>
+                </button>
+                <button type="button" class="admin-tab-btn ${state.adminTab === 'rules' ? 'active' : ''}" data-action="admin-tab" data-tab="rules">
+                  <span>安全規則代碼</span><span></span>
+                </button>
+              </div>
+            </aside>
+            <section class="admin-panel">${panelHtml}</section>
+          </div>
+          ${modalHtml}
+        `;
+      }
+
+      function renderModalHtml() {
+        if (!state.modal) return '';
+        if (state.modal.type === 'category') {
+          const d = state.modal.data;
+          return `
+            <div class="modal-backdrop">
+              <div class="modal-card">
+                <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">${d.id ? '編輯導覽分類' : '新增導覽分類'}</h3>
+                <form id="category-modal-form" style="display:flex;flex-direction:column;gap:14px;">
+                  <div class="form-grid cols-2">
+                    <div>
+                      <label class="field-label">分類名稱 *</label>
+                      <input name="name" class="input" required maxlength="60" value="${escapeHtml(d.name)}" placeholder="例如：ASUS" />
+                    </div>
+                    <div>
+                      <label class="field-label">網址 Slug *</label>
+                      <input name="slug" class="input font-mono" required maxlength="60" value="${escapeHtml(d.slug)}" placeholder="例如：asus" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label">分類簡述</label>
+                    <input name="description" class="input" maxlength="200" value="${escapeHtml(d.description)}" />
+                  </div>
+                  <div class="form-grid cols-2">
+                    <div>
+                      <label class="field-label">Google 相冊圖示網址</label>
+                      <input name="iconUrl" type="url" class="input font-mono" value="${escapeHtml(d.iconUrl)}" placeholder="https://lh3.googleusercontent.com/..." />
+                    </div>
+                    <div>
+                      <label class="field-label">排序權重 (0-9999)</label>
+                      <input name="sortOrder" type="number" min="0" max="9999" required class="input font-mono" value="${d.sortOrder}" />
+                    </div>
+                  </div>
+                  <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                    <input name="isVisible" type="checkbox" ${d.isVisible ? 'checked' : ''} />
+                    <span>公開顯示於頂部導覽卡片列</span>
+                  </label>
+                  <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:8px;">
+                    <button type="button" class="btn btn-outline" data-action="close-modal">取消</button>
+                    <button type="submit" class="btn btn-primary" ${state.busy ? 'disabled' : ''}>儲存變更</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          `;
+        }
+
+        if (state.modal.type === 'link') {
+          const d = state.modal.data;
+          return `
+            <div class="modal-backdrop">
+              <div class="modal-card">
+                <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">${d.id ? '編輯網站卡片' : '新增網站卡片'}</h3>
+                <form id="link-modal-form" style="display:flex;flex-direction:column;gap:14px;">
+                  <div class="form-grid cols-2">
+                    <div>
+                      <label class="field-label">網站名稱 *</label>
+                      <input name="title" class="input" required maxlength="80" value="${escapeHtml(d.title)}" />
+                    </div>
+                    <div>
+                      <label class="field-label">所屬分類 *</label>
+                      <select name="categoryId" class="select" required>
+                        ${state.adminCategories
+                          .map(
+                            (c) => `<option value="${escapeHtml(c.id)}" ${d.categoryId === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`
+                          )
+                          .join('')}
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label">目標網址 *</label>
+                    <input name="url" type="url" class="input font-mono" required maxlength="1024" value="${escapeHtml(d.url)}" placeholder="https://..." />
+                  </div>
+                  <div>
+                    <label class="field-label">說明描述</label>
+                    <textarea name="description" class="textarea" rows="2" maxlength="240">${escapeHtml(d.description)}</textarea>
+                  </div>
+                  <div class="form-grid cols-2">
+                    <div>
+                      <label class="field-label">Google 相冊自動配對關鍵字</label>
+                      <input name="photoKeyword" class="input font-mono" maxlength="80" value="${escapeHtml(d.photoKeyword)}" placeholder="asus, dell..." />
+                    </div>
+                    <div>
+                      <label class="field-label">排序權重 (0-9999)</label>
+                      <input name="sortOrder" type="number" min="0" max="9999" required class="input font-mono" value="${d.sortOrder}" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label">指定圖示網址（留空自動抓取）</label>
+                    <input name="iconUrl" type="url" class="input font-mono" value="${escapeHtml(d.iconUrl)}" placeholder="https://lh3.googleusercontent.com/..." />
+                  </div>
+                  <div style="display:flex;gap:16px;">
+                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                      <input name="isActive" type="checkbox" ${d.isActive ? 'checked' : ''} />
+                      <span>公開顯示</span>
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                      <input name="isFeatured" type="checkbox" ${d.isFeatured ? 'checked' : ''} />
+                      <span>精選標記</span>
+                    </label>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:8px;">
+                    <button type="button" class="btn btn-outline" data-action="close-modal">取消</button>
+                    <button type="submit" class="btn btn-primary" ${state.busy ? 'disabled' : ''}>儲存卡片</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          `;
+        }
+        return '';
+      }
+
+      // =========================================================================
+      // 8. Main Render & Delegated Event Wiring
+      // =========================================================================
+      const rootEl = document.getElementById('app');
+
+      function render() {
+        const activeId = document.activeElement?.id;
+        const selStart = document.activeElement?.selectionStart;
+        const selEnd = document.activeElement?.selectionEnd;
+
+        rootEl.innerHTML = state.isAdminRoute ? renderAdminConsole() : renderPublicPortal();
+
+        if (activeId === 'public-search') {
+          const el = document.getElementById('public-search');
+          if (el) {
+            el.focus();
+            if (typeof selStart === 'number' && typeof selEnd === 'number') {
+              el.setSelectionRange(selStart, selEnd);
+            }
+          }
+        }
+      }
+
+      rootEl.addEventListener('click', async (event) => {
+        const target = event.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.dataset.action;
+
+        if (action === 'toggle-theme') {
+          state.isDark = !state.isDark;
+          syncTheme();
+          render();
+        } else if (action === 'select-cat') {
+          navigateToCategory(target.dataset.slug || null);
+        } else if (action === 'clear-search') {
+          state.searchQuery = '';
+          render();
+        } else if (action === 'go-admin') {
+          navigateToAdmin();
+        } else if (action === 'go-home') {
+          navigateToHome();
+        } else if (action === 'sign-in') {
+          state.authError = '';
+          try {
+            await signInWithPopup(auth, googleProvider);
+          } catch (err) {
+            state.authError = err instanceof Error ? err.message : '登入失敗';
+            render();
+          }
+        } else if (action === 'sign-out') {
+          await signOut(auth);
+        } else if (action === 'admin-tab') {
+          state.adminTab = target.dataset.tab;
+          render();
+        } else if (action === 'seed-defaults') {
+          await seedDefaultCategoriesToFirestore();
+        } else if (action === 'open-cat-modal') {
+          const maxSort = state.adminCategories.reduce((m, c) => Math.max(m, c.sortOrder), 0);
+          state.modal = {
+            type: 'category',
+            data: { id: null, name: '', slug: '', description: '', iconUrl: '', sortOrder: maxSort + 10, isVisible: true },
+          };
+          render();
+        } else if (action === 'edit-cat') {
+          const cat = state.adminCategories.find((c) => c.id === target.dataset.id);
+          if (cat) {
+            state.modal = { type: 'category', data: { ...cat } };
+            render();
+          }
+        } else if (action === 'ask-del-cat') {
+          state.confirmDeleteCatId = target.dataset.id;
+          render();
+        } else if (action === 'confirm-del-cat') {
+          const id = target.dataset.id;
+          state.busy = true;
+          render();
+          try {
+            await deleteDoc(doc(db, 'categories', id));
+            state.confirmDeleteCatId = null;
+            setToast('success', '已刪除導覽分類');
+          } catch (err) {
+            handleFirestoreError(err, OperationType.DELETE, `categories/${id}`);
+          } finally {
+            state.busy = false;
+            render();
+          }
+        } else if (action === 'open-link-modal') {
+          if (state.adminCategories.length === 0) {
+            setToast('error', '請先建立至少一個導覽分類');
+            return;
+          }
+          const maxSort = state.adminLinks.reduce((m, l) => Math.max(m, l.sortOrder), 0);
+          state.modal = {
+            type: 'link',
+            data: {
+              id: null,
+              categoryId: state.linkFilterCatId !== 'all' ? state.linkFilterCatId : state.adminCategories[0].id,
+              title: '',
+              url: '',
+              description: '',
+              iconUrl: '',
+              photoKeyword: '',
+              sortOrder: maxSort + 10,
+              isFeatured: false,
+              isActive: true,
+            },
+          };
+          render();
+        } else if (action === 'edit-link') {
+          const link = state.adminLinks.find((l) => l.id === target.dataset.id);
+          if (link) {
+            state.modal = { type: 'link', data: { ...link } };
+            render();
+          }
+        } else if (action === 'ask-del-link') {
+          state.confirmDeleteLinkId = target.dataset.id;
+          render();
+        } else if (action === 'confirm-del-link') {
+          const id = target.dataset.id;
+          state.busy = true;
+          render();
+          try {
+            await deleteDoc(doc(db, 'links', id));
+            state.confirmDeleteLinkId = null;
+            setToast('success', '已刪除網站卡片');
+          } catch (err) {
+            handleFirestoreError(err, OperationType.DELETE, `links/${id}`);
+          } finally {
+            state.busy = false;
+            render();
+          }
+        } else if (action === 'close-modal') {
+          state.modal = null;
+          render();
+        } else if (action === 'parse-batch-photos') {
+          const textEl = document.getElementById('batch-photo-text');
+          const urls = extractGooglePhotosUrlsFromText(textEl ? textEl.value : '');
+          if (urls.length === 0) {
+            setToast('error', '未偵測到 https://lh3.googleusercontent.com/... 圖片網址');
+            return;
+          }
+          const defaults = ['asus', 'dell', 'ibm', 'network', 'storage', 'support', 'contact'];
+          state.batchExtracted = urls.map((imageUrl, idx) => {
+            const kw = defaults[idx] ?? `icon-${idx + 1}`;
+            return { imageUrl, label: kw.toUpperCase(), keyword: kw };
+          });
+          render();
+        } else if (action === 'commit-batch-photos') {
+          if (!state.user || state.batchExtracted.length === 0) return;
+          state.busy = true;
+          render();
+          try {
+            const batch = writeBatch(db);
+            const albumUrl = safeHttpsUrl(state.siteConfig?.googlePhotosAlbumUrl);
+            let count = 0;
+            state.batchExtracted.slice(0, 50).forEach((item, i) => {
+              const kw = item.keyword.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-').slice(0, 60) || `icon-${i + 1}`;
+              const id = sanitizeId(`asset_${kw}_${Date.now().toString(36)}_${i}`, 'asset', 128);
+              batch.set(doc(db, 'photoAssets', id), {
+                label: item.label.trim().slice(0, 80) || kw.toUpperCase(),
+                keyword: kw,
+                imageUrl: normalizeGooglePhotosUrl(item.imageUrl, 256),
+                sourceAlbumUrl: albumUrl,
+                sortOrder: (i + 1) * 10,
+                isActive: true,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp(),
+                updatedBy: state.user.uid,
+              });
+              count += 1;
+            });
+            await batch.commit();
+            state.batchExtracted = [];
+            setToast('success', `已批次匯入 ${count} 筆 Google 相冊圖示`);
+          } catch (err) {
+            handleFirestoreError(err, OperationType.WRITE, 'photoAssets');
+          } finally {
+            state.busy = false;
+            render();
+          }
+        } else if (action === 'del-asset') {
+          const id = target.dataset.id;
+          try {
+            await deleteDoc(doc(db, 'photoAssets', id));
+            setToast('success', '已移除圖示');
+          } catch (err) {
+            handleFirestoreError(err, OperationType.DELETE, `photoAssets/${id}`);
+          }
+        } else if (action === 'auto-match-icons') {
+          if (!state.user) return;
+          state.busy = true;
+          render();
+          try {
+            const batch = writeBatch(db);
+            let catUpdated = 0;
+            let linkUpdated = 0;
+            for (const cat of state.adminCategories) {
+              if (cat.iconUrl) continue;
+              const res = resolveIconUrl({ name: cat.name, slug: cat.slug }, state.adminPhotoAssets);
+              if (res.src && res.src.includes('googleusercontent.com')) {
+                batch.update(doc(db, 'categories', cat.id), {
+                  iconUrl: res.src,
+                  updatedAt: serverTimestamp(),
+                  updatedBy: state.user.uid,
+                });
+                catUpdated += 1;
+              }
+            }
+            for (const link of state.adminLinks) {
+              if (link.iconUrl) continue;
+              const res = resolveIconUrl({ photoKeyword: link.photoKeyword, title: link.title, url: link.url }, state.adminPhotoAssets);
+              if (res.src && res.src.includes('googleusercontent.com')) {
+                batch.update(doc(db, 'links', link.id), {
+                  iconUrl: res.src,
+                  updatedAt: serverTimestamp(),
+                  updatedBy: state.user.uid,
+                });
+                linkUpdated += 1;
+              }
+            }
+            if (catUpdated + linkUpdated > 0) await batch.commit();
+            setToast('success', `自動配對完成：更新 ${catUpdated} 個分類、${linkUpdated} 個網站卡片`);
+          } catch (err) {
+            handleFirestoreError(err, OperationType.WRITE, 'autoMatch');
+          } finally {
+            state.busy = false;
+            render();
+          }
+        } else if (action === 'copy-rules') {
+          try {
+            await navigator.clipboard.writeText(FIRESTORE_SECURITY_RULES);
+            state.rulesCopied = true;
+            render();
+            window.setTimeout(() => {
+              state.rulesCopied = false;
+              render();
+            }, 2500);
+          } catch {
+            setToast('error', '複製失敗，請手動選取複製');
+          }
+        }
+      });
+
+      rootEl.addEventListener('input', (event) => {
+        const el = event.target;
+        if (el.id === 'public-search') {
+          state.searchQuery = el.value;
+          render();
+        } else if (el.dataset.batchIdx !== undefined) {
+          const idx = Number(el.dataset.batchIdx);
+          const field = el.dataset.batchField;
+          if (state.batchExtracted[idx] && (field === 'label' || field === 'keyword')) {
+            state.batchExtracted[idx][field] = el.value;
+          }
+        }
+      });
+
+      rootEl.addEventListener('change', (event) => {
+        if (event.target.id === 'admin-link-filter') {
+          state.linkFilterCatId = event.target.value;
+          render();
+        }
+      });
+
+      rootEl.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!state.user || !db) return;
+        const form = event.target;
+        const fd = new FormData(form);
+
+        if (form.id === 'category-modal-form' && state.modal?.type === 'category') {
+          const existingId = state.modal.data.id;
+          const name = String(fd.get('name') || '').trim().slice(0, 60);
+          const slug = sanitizeSlug(fd.get('slug') || name, `cat-${Date.now()}`);
+          const iconRaw = String(fd.get('iconUrl') || '').trim();
+          if (isGooglePhotosSharePageUrl(iconRaw)) {
+            setToast('error', '請使用 Google 相冊圖片直連網址 (lh3.googleusercontent.com)');
+            return;
+          }
+          const payload = {
+            name,
+            slug,
+            description: String(fd.get('description') || '').trim().slice(0, 200),
+            iconUrl: iconRaw ? normalizeGooglePhotosUrl(iconRaw, 256) : '',
+            sortOrder: clampSort(fd.get('sortOrder')),
+            isVisible: fd.get('isVisible') === 'on',
+            updatedAt: serverTimestamp(),
+            updatedBy: state.user.uid,
+          };
+          const docId = existingId || sanitizeId(slug, 'cat', 64);
+          state.busy = true;
+          render();
+          try {
+            if (existingId) {
+              await updateDoc(doc(db, 'categories', existingId), payload);
+            } else {
+              await setDoc(doc(db, 'categories', docId), { ...payload, createdAt: serverTimestamp() });
+            }
+            state.modal = null;
+            setToast('success', existingId ? '已更新分類' : '已新增導覽分類');
+          } catch (err) {
+            handleFirestoreError(err, existingId ? OperationType.UPDATE : OperationType.CREATE, `categories/${docId}`);
+          } finally {
+            state.busy = false;
+            render();
+          }
+        } else if (form.id === 'link-modal-form' && state.modal?.type === 'link') {
+          const existingId = state.modal.data.id;
+          const iconRaw = String(fd.get('iconUrl') || '').trim();
+          if (isGooglePhotosSharePageUrl(iconRaw)) {
+            setToast('error', '請使用 Google 相冊圖片直連網址 (lh3.googleusercontent.com)');
+            return;
+          }
+          const payload = {
+            categoryId: String(fd.get('categoryId') || '').trim(),
+            title: String(fd.get('title') || '').trim().slice(0, 80),
+            url: String(fd.get('url') || '').trim().slice(0, 1024),
+            description: String(fd.get('description') || '').trim().slice(0, 240),
+            iconUrl: iconRaw ? normalizeGooglePhotosUrl(iconRaw, 256) : '',
+            photoKeyword: String(fd.get('photoKeyword') || '').trim().toLowerCase().slice(0, 80),
+            sortOrder: clampSort(fd.get('sortOrder')),
+            isFeatured: fd.get('isFeatured') === 'on',
+            isActive: fd.get('isActive') === 'on',
+            updatedAt: serverTimestamp(),
+            updatedBy: state.user.uid,
+          };
+          const docId = existingId || sanitizeId(`link_${Date.now().toString(36)}`, 'link', 128);
+          state.busy = true;
+          render();
+          try {
+            if (existingId) {
+              await updateDoc(doc(db, 'links', existingId), payload);
+            } else {
+              await setDoc(doc(db, 'links', docId), { ...payload, createdAt: serverTimestamp() });
+            }
+            state.modal = null;
+            setToast('success', existingId ? '已更新網站卡片' : '已新增網站卡片');
+          } catch (err) {
+            handleFirestoreError(err, existingId ? OperationType.UPDATE : OperationType.CREATE, `links/${docId}`);
+          } finally {
+            state.busy = false;
+            render();
+          }
+        } else if (form.id === 'site-config-form') {
+          const logoRaw = String(fd.get('logoUrl') || '').trim();
+          if (isGooglePhotosSharePageUrl(logoRaw)) {
+            setToast('error', 'Logo 請使用 Google 相冊圖片直連網址 (lh3.googleusercontent.com)');
+            return;
+          }
+          state.busy = true;
+          render();
+          try {
+            await setDoc(doc(db, 'siteConfig', 'main'), {
+              siteTitle: String(fd.get('siteTitle') || DEFAULT_SHORT_NAME).trim().slice(0, 80),
+              siteSubtitle: String(fd.get('siteSubtitle') || '').trim().slice(0, 160),
+              logoUrl: logoRaw ? normalizeGooglePhotosUrl(logoRaw, 256) : '',
+              googlePhotosAlbumUrl: safeHttpsUrl(fd.get('googlePhotosAlbumUrl')),
+              seeded: state.siteConfig?.seeded ?? true,
+              updatedAt: serverTimestamp(),
+              updatedBy: state.user.uid,
+            });
+            setToast('success', '全站設定已儲存');
+          } catch (err) {
+            handleFirestoreError(err, OperationType.WRITE, 'siteConfig/main');
+          } finally {
+            state.busy = false;
+            render();
+          }
+        } else if (form.id === 'single-asset-form') {
+          const imageRaw = String(fd.get('imageUrl') || '').trim();
+          if (isGooglePhotosSharePageUrl(imageRaw)) {
+            setToast('error', '請複製圖片直連網址 (lh3.googleusercontent.com)');
+            return;
+          }
+          const kw = String(fd.get('keyword') || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-').slice(0, 60);
+          const id = sanitizeId(`asset_${kw}_${Date.now().toString(36)}`, 'asset', 128);
+          state.busy = true;
+          render();
+          try {
+            await setDoc(doc(db, 'photoAssets', id), {
+              label: String(fd.get('label') || '').trim().slice(0, 80),
+              keyword: kw,
+              imageUrl: normalizeGooglePhotosUrl(imageRaw, 256),
+              sourceAlbumUrl: safeHttpsUrl(state.siteConfig?.googlePhotosAlbumUrl),
+              sortOrder: 10,
+              isActive: true,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+              updatedBy: state.user.uid,
+            });
+            form.reset();
+            setToast('success', '已加入 Google 相冊圖示庫');
+          } catch (err) {
+            handleFirestoreError(err, OperationType.CREATE, `photoAssets/${id}`);
+          } finally {
+            state.busy = false;
+            render();
+          }
+        }
+      });
+
+      // =========================================================================
+      // 9. Bootstrap
+      // =========================================================================
+      syncTheme();
+      readRouteFromLocation();
+      render();
+
+      window.addEventListener('popstate', () => {
+        readRouteFromLocation();
+        render();
+      });
+      window.addEventListener('hashchange', () => {
+        readRouteFromLocation();
+        render();
+      });
+
+      await initFirebase();
+      if (firebaseReady) {
+        startPublicSubscriptions();
+        onAuthStateChanged(auth, async (u) => {
+          state.user = u;
+          state.authReady = true;
+          if (!u) {
+            state.isAdmin = false;
+            state.authChecking = false;
+            stopAdminSubscriptions();
+            if (state.isAdminRoute) render();
+            return;
+          }
+          state.authChecking = true;
+          if (state.isAdminRoute) render();
+          try {
+            state.isAdmin = await verifyAdminAccess(u);
+          } catch {
+            state.isAdmin = false;
+          } finally {
+            state.authChecking = false;
+            if (state.isAdmin) startAdminSubscriptions();
+            if (state.isAdminRoute) render();
+          }
+        });
+      } else if (state.isAdminRoute) {
+        render();
+      }
+    </script>
   </body>
 </html>
