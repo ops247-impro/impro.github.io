@@ -1,0 +1,6 @@
+{
+  "name": "InfraNav 個人網址導覽",
+  "description": "響應式個人與企業基礎架構網址導覽網站，支援動態分類、Google 相冊圖示自動抓取與 Firebase 管理後台。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

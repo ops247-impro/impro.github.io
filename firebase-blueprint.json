@@ -1,0 +1,344 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Dynamic navigation category shown in the top portal bar",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Display name such as ASUS, DELL, IBM, Network, Storage, Support, Contact"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "URL-friendly category slug"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Short category summary"
+        },
+        "iconUrl": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(https://.*)?$",
+          "description": "Optional Google Photos direct image URL"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Integer sorting weight (0-9999)"
+        },
+        "isVisible": {
+          "type": "boolean",
+          "description": "Whether visible on the public portal"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of admin who wrote the document"
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "description",
+        "iconUrl",
+        "sortOrder",
+        "isVisible",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "LinkItem": {
+      "title": "LinkItem",
+      "description": "Bookmark card inside a navigation category",
+      "type": "object",
+      "properties": {
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent category document ID"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Website card title"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 1024,
+          "pattern": "^https?://.+",
+          "description": "Target HTTP/HTTPS URL"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Short website summary"
+        },
+        "iconUrl": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(https://.*)?$",
+          "description": "Direct Google Photos CDN URL or empty for auto-resolve"
+        },
+        "photoKeyword": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Keyword used to auto-match icons from Google Photos library"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Integer sorting weight (0-9999)"
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Highlight link in overview"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether visible on the public portal"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of admin who wrote the document"
+        }
+      },
+      "required": [
+        "categoryId",
+        "title",
+        "url",
+        "description",
+        "iconUrl",
+        "photoKeyword",
+        "sortOrder",
+        "isFeatured",
+        "isActive",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "PhotoAsset": {
+      "title": "PhotoAsset",
+      "description": "Indexed Google Photos icon asset for automatic matching",
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Human-readable icon label"
+        },
+        "keyword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "description": "Lowercase keyword matched against category slugs and site titles"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1024,
+          "pattern": "^https://.+",
+          "description": "Google Photos CDN URL"
+        },
+        "sourceAlbumUrl": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(https://.*)?$",
+          "description": "Optional source Google Photos album link"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Integer sorting weight (0-9999)"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether active for auto-matching"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of admin who wrote the document"
+        }
+      },
+      "required": [
+        "label",
+        "keyword",
+        "imageUrl",
+        "sourceAlbumUrl",
+        "sortOrder",
+        "isActive",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Global site branding and Google Photos album configuration",
+      "type": "object",
+      "properties": {
+        "siteTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Portal brand title"
+        },
+        "siteSubtitle": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Portal subtitle"
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(https://.*)?$",
+          "description": "Top logo URL from Google Photos"
+        },
+        "googlePhotosAlbumUrl": {
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^(https://.*)?$",
+          "description": "Reference URL to the owner's Google Photos shared album"
+        },
+        "seeded": {
+          "type": "boolean",
+          "description": "Sentinel flag indicating initial default categories were seeded"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of admin who wrote the config"
+        }
+      },
+      "required": [
+        "siteTitle",
+        "siteSubtitle",
+        "logoUrl",
+        "googlePhotosAlbumUrl",
+        "seeded",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized admin UID registry (no PII fields)",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "maxLength": 20,
+          "description": "Role grant"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Non-PII operational label"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of granting admin"
+        }
+      },
+      "required": [
+        "role",
+        "note",
+        "createdAt",
+        "createdBy"
+      ]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": {
+        "$ref": "#/entities/Category"
+      },
+      "description": "Publicly readable navigation categories managed by admins"
+    },
+    "/links/{linkId}": {
+      "schema": {
+        "$ref": "#/entities/LinkItem"
+      },
+      "description": "Publicly readable website cards linked to categories, managed by admins"
+    },
+    "/photoAssets/{assetId}": {
+      "schema": {
+        "$ref": "#/entities/PhotoAsset"
+      },
+      "description": "Publicly readable Google Photos icon asset index managed by admins"
+    },
+    "/siteConfig/{configId}": {
+      "schema": {
+        "$ref": "#/entities/SiteConfig"
+      },
+      "description": "Global site settings document (main)"
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminRecord"
+      },
+      "description": "Admin UID allowlist readable and writable only by admins"
+    }
+  }
+}
